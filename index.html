@@ -1,0 +1,229 @@
+<!--
+Studio Da Beleza - Bright & Modern Video Landing Page
+Files/folders expected:
+  /studio-da-beleza-video/
+    index.html   <- this file
+    /videos/
+      hero.mp4    <- placeholder hero video (replace with Instagram MP4)
+      clip1.mp4
+      clip2.mp4
+      clip3.mp4
+    /images/
+      logo.png    <- studio logo
+
+Notes:
+- This template uses local video files for best performance and control.
+- If you want to embed Instagram posts instead of hosting videos, replace the <video> elements with Instagram embed code (oEmbed) for each post.
+- To demo immediately without downloading video files, you can place any MP4 files into /videos/ named as above.
+- Deploy to Netlify / GitHub Pages by uploading the whole folder.
+-->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Studio Da Beleza — Video Preview</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+      :root{--accent1:#ff66b3; --accent2:#7a3bff; --dark:#111; --muted:#666}
+      body{font-family:Montserrat,system-ui,-apple-system,'Segoe UI',Roboto,Arial;background:#fff;color:var(--dark);}
+      /* HERO VIDEO */
+      .hero-wrap{position:relative;height:72vh;min-height:460px;overflow:hidden;display:flex;align-items:center}
+      .hero-video{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;filter:brightness(0.55)}
+      .hero-overlay{position:relative;z-index:3;padding:40px 20px;color:#fff}
+      .logo-placeholder{width:64px;height:64px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;font-weight:700}
+      .btn-accent{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:#fff}
+      .section{padding:64px 0}
+      .gallery .card{border-radius:12px;overflow:hidden}
+      .video-thumb{width:100%;height:190px;object-fit:cover}
+      footer{background:#111;color:#eee;padding:32px 0}
+      .contact-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(16,16,16,0.06)}
+      @media(max-width:767px){.hero-wrap{height:56vh}}
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <img src="images/logo.png" alt="Studio Logo" style="width:56px;height:56px;object-fit:contain;border-radius:8px;" onerror="this.style.display='none'">
+          <div>
+            <div style="font-weight:700;font-family:Playfair Display">Studio Da Beleza</div>
+            <small style="color:var(--muted);font-size:12px">Camberwell — Hair • Nails • Makeup</small>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO with video background -->
+    <header class="hero-wrap">
+      <!-- LOCAL VIDEO: place your MP4 at /videos/hero.mp4 -->
+      <video class="hero-video" autoplay muted loop playsinline poster="images/hero-poster.jpg">
+        <source src="videos/hero.mp4" type="video/mp4">
+        <!-- If you prefer to embed Instagram post instead, replace the <video> with Instagram embed code -->
+      </video>
+
+      <div class="hero-overlay container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <div class="mb-3">
+              <span class="logo-placeholder">SD</span>
+            </div>
+            <h1 class="display-5 fw-bold">Studio Da Beleza</h1>
+            <p class="lead">Camberwell's go-to salon for hair, nails and makeup. Short wait, long-lasting results.</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-accent btn-accent" href="#contact">Book Appointment</a>
+              <a class="btn btn-outline-light" href="#videos">Watch Videos</a>
+            </div>
+            <div class="mt-3 small">Call or WhatsApp: <a class="text-white text-decoration-none" href="tel:+442081098974">+44 20 8109 8974</a></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h2 class="fw-bold">About Studio Da Beleza</h2>
+            <p class="text-muted">At Studio Da Beleza we provide personalised beauty services with an artistic touch. Our experienced stylists deliver modern cuts, colour, and beauty treatments tailored to your needs.</p>
+            <ul class="text-muted">
+              <li>✔ Professional stylists & technicians</li>
+              <li>✔ Hygienic tools & premium products</li>
+              <li>✔ Appointment & walk-ins available</li>
+            </ul>
+          </div>
+          <div class="col-md-6 text-center">
+            <img src="images/hero-poster.jpg" alt="salon" class="img-fluid rounded-3 shadow-sm">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO GALLERY -->
+    <section id="videos" class="section bg-light">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold mb-0">Video Gallery</h3>
+          <p class="text-muted mb-0">Short clips of our work</p>
+        </div>
+
+        <div class="row g-3 gallery">
+          <div class="col-sm-6 col-md-4">
+            <div class="card">
+              <video class="video-thumb" controls playsinline muted>
+                <source src="videos/clip1.mp4" type="video/mp4">
+              </video>
+              <div class="p-3">
+                <h6 class="mb-1">Hair Styling</h6>
+                <p class="small text-muted mb-0">Transformations & styling tips.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-md-4">
+            <div class="card">
+              <video class="video-thumb" controls playsinline muted>
+                <source src="videos/clip2.mp4" type="video/mp4">
+              </video>
+              <div class="p-3">
+                <h6 class="mb-1">Nail Art</h6>
+                <p class="small text-muted mb-0">Gallery of our nail designs.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-md-4">
+            <div class="card">
+              <video class="video-thumb" controls playsinline muted>
+                <source src="videos/clip3.mp4" type="video/mp4">
+              </video>
+              <div class="p-3">
+                <h6 class="mb-1">Event Makeup</h6>
+                <p class="small text-muted mb-0">Bridal & event looks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <small class="text-muted">Tip: Replace the sample videos with their Instagram clips for a perfect match.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 class="fw-bold">Contact & Bookings</h3>
+            <p class="text-muted">Call, WhatsApp or send us a message — we’ll confirm your appointment quickly.</p>
+
+            <div class="contact-card">
+              <form onsubmit="handleBooking(event)">
+                <div class="mb-3"><label class="form-label">Name</label><input class="form-control" id="name" required></div>
+                <div class="mb-3"><label class="form-label">Phone</label><input class="form-control" id="phone" required></div>
+                <div class="mb-3"><label class="form-label">Message</label><textarea class="form-control" id="msg" rows="3"></textarea></div>
+                <div><button class="btn btn-accent">Send via Email</button>
+                <a class="btn whatsapp" href="https://wa.me/442081098974?text=Hi%20Studio%20Da%20Beleza%2C%20I%20want%20to%20book" target="_blank" style="margin-left:10px">WhatsApp</a></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h3 class="fw-bold">Location</h3>
+            <p class="text-muted">Camberwell Church Street — find us on the map.</p>
+            <div class="ratio ratio-16x9">
+              <iframe src="https://maps.google.com/maps?q=Camberwell%20Church%20Street%20London&t=&z=14&ie=UTF8&iwloc=&output=embed" style="border:0;border-radius:8px" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="mt-3 small text-muted">Open: Tue–Sat, 9:00–18:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container d-flex justify-content-between align-items-center">
+        <div>
+          <div style="font-weight:700">Studio Da Beleza</div>
+          <div class="small text-muted">Camberwell — Hair • Nails • Makeup</div>
+        </div>
+        <div class="text-end small">
+          <div>Call: <a href="tel:+442081098974" class="text-white">+44 20 8109 8974</a></div>
+          <div>Instagram: <a href="https://instagram.com/studiodabelezaa_" target="_blank" class="text-white">@studiodabelezaa_</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function handleBooking(e){
+        e.preventDefault();
+        const n=document.getElementById('name').value;
+        const p=document.getElementById('phone').value;
+        const m=document.getElementById('msg').value;
+        const subject=encodeURIComponent('New booking from '+n);
+        const body=encodeURIComponent('Name: '+n+'\nPhone: '+p+'\nMessage: '+m);
+        window.location.href='mailto:studio.dabeleza@example.com?subject='+subject+'&body='+body;
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
